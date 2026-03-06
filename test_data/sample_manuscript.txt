@@ -1,0 +1,31 @@
+This manuscript tests the CiteSync pipeline.
+
+Author Name
+Jane Smith, John Doe
+
+Abstract
+This is a test abstract for the CiteSync formatting pipeline. It examines citation consistency, reference formatting, and heading normalization using multiple academic citation styles. The system should detect structure, format citations, and generate a compliance score.
+
+Introduction
+Academic manuscripts must conform to strict journal formatting guidelines (Smith, 2020). Failure to follow these guidelines often results in desk rejection before peer review begins [1]. Research formatting tools have been proposed as a solution (Jones et al., 2019).
+
+figure 1: diagram of the pipeline architecture
+
+Methods
+We implemented a 12-step pipeline following established software design patterns (Brown & White, 2021). The system was tested on 50 manuscripts submitted to IEEE and APA-formatted journals [2].
+
+table 1: comparison of formatting accuracy across styles
+
+Results
+Results showed an average compliance improvement of 42 percent. Citation consistency improved significantly (Jones et al., 2019).
+
+discussion
+The results confirm that hybrid neuro-symbolic approaches outperform pure LLM-based formatters [1]. Limitations include processing time for large manuscripts.
+
+Conclusion
+We presented CiteSync, a manuscript formatting system. Future work includes support for LaTeX and Google Docs integration.
+
+References
+1. Smith J, Doe A. Automated formatting of academic documents. Journal of Computing. 2020;10(2):45-60. https://doi.org/10.1000/xyz123
+2. Jones B, Williams C, Brown D. Citation consistency in academic publishing. IEEE Transactions. 2019;5(1):12-28.
+Brown R, White T. Software patterns for document processing. ACM Conference. 2021:100-115.

@@ -1,0 +1,37 @@
+{
+    "style_name": "Vancouver",
+    "version": "ICMJE",
+    "font": "Arial",
+    "font_size": 12,
+    "line_spacing": "double",
+    "citation_style": "vancouver",
+    "reference_order": "citation_order",
+    "heading_levels": {
+        "1": {
+            "bold": true,
+            "centered": false,
+            "uppercase": false
+        },
+        "2": {
+            "bold": false,
+            "centered": false,
+            "italic": true
+        }
+    },
+    "margins": {
+        "top": 1.0,
+        "bottom": 1.0,
+        "left": 1.25,
+        "right": 1.25
+    },
+    "abstract": {
+        "max_words": 250,
+        "label": "Abstract",
+        "indent": false,
+        "structured": true
+    },
+    "figure_caption": "Figure {n}:",
+    "table_caption": "Table {n}:",
+    "doi_required": true,
+    "running_head": false
+}

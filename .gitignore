@@ -1,0 +1,43 @@
+# ── Dependencies ──────────────────────────────────────────
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ── Environment ──────────────────────────────────────────
+.env
+.env.local
+
+# ── Build / Output ───────────────────────────────────────
+.next/
+out/
+dist/
+build/
+
+# ── Temporary files ──────────────────────────────────────
+tmp_downloads/
+*.tmp
+*.log
+
+# ── Cache ────────────────────────────────────────────────
+backend/cache/
+.cache/
+
+# ── IDE / Editor ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Test artifacts & Debug scripts ───────────────────────
+test_pipeline_freeze.py
+verify_download_integrity.py
+backend/test_out.txt
+backend/test_out_mistral.txt
+backend/test_ai.py

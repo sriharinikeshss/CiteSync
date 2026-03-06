@@ -1,0 +1,24 @@
+Edge Computing Frameworks for IoT Security
+Charlie Davis, Dana Lee
+
+Abstract
+Internet of Things (IoT) devices often lack the resources for robust security. This paper proposes a decentralized edge-computing framework to provide real-time threat detection.
+
+Introduction
+The proliferation of IoT devices has created a massive attack surface [1]. Traditional cloud-based security models suffer from latency issues [2]. Edge computing provides a mid-tier solution [3]. 
+
+Methods
+Our framework utilizes a lightweight encryption protocol [4]. We tested this against the Mirai botnet dataset [5].
+
+Results
+Detection latency was reduced by 40% compared to cloud-native solutions. Accuracy remained high across all test nodes.
+
+Figures
+Figure 1: Proposed system architecture showing edge nodes.
+
+References
+1. J. Doe, "Security in the age of IoT," IEEE Trans. on Security, 2021.
+2. R. Roe, "Latency bottlenecks in cloud computing," Journal of Network Systems, 2020.
+3. S. Smart, "Edge Computing: A New Frontier," Tech Review, 2022.
+4. X. Xon, "Lightweight Cryptography for Sensors," International Journal of IoT, 2019.
+5. Y. Yue, "Analyzing the Mirai Botnet," Cybersecurity Quarterly, 2018.

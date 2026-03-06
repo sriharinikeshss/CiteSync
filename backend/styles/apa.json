@@ -1,0 +1,29 @@
+{
+  "style_name": "APA",
+  "version": "7th Edition",
+  "font": "Times New Roman",
+  "font_size": 12,
+  "line_spacing": "double",
+  "citation_style": "apa",
+  "reference_order": "alphabetical",
+  "heading_levels": {
+    "1": { "bold": true, "centered": true, "uppercase": false },
+    "2": { "bold": true, "centered": false, "uppercase": false },
+    "3": { "bold": true, "italic": true, "centered": false }
+  },
+  "margins": {
+    "top": 1.0,
+    "bottom": 1.0,
+    "left": 1.0,
+    "right": 1.0
+  },
+  "abstract": {
+    "max_words": 250,
+    "label": "Abstract",
+    "indent": false
+  },
+  "figure_caption": "Figure {n}",
+  "table_caption": "Table {n}",
+  "doi_required": true,
+  "running_head": true
+}

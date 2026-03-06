@@ -1,0 +1,17 @@
+REALLY MESSY MANUSCRIPT FOR TESTING
+NO AUTHOR NAME PROVIDED
+
+this is a summary of our work. we did some tests. it was good.
+
+Section 1
+we found that citations are often missing (Smith, 2022). sometimes they are numbered like this [1]. this manuscript has no structure to see if the AI can detect it.
+
+Methods
+1. do thing
+2. do other thing
+
+TABLE 1
+comparison of messy data
+
+Literature Cited
+1. Smith, J. (2022). Messy Papers. Journal of Chaos.

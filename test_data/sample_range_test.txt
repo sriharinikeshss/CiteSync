@@ -1,0 +1,20 @@
+Range Test: Numeric Citation Expansion
+Test Author
+
+Abstract
+This special test case verifies that the CiteSync pipeline correctly expands numeric ranges in text.
+
+Introduction
+Many journals allow citations in ranges to save space. For example, some studies suggest that caffeine improves focus [1-5]. Others argue that the effect is purely placebo [6,7]. Some recent meta-analyses have looked at both sides of the argument [1,3,5-7].
+
+Methods
+We are testing the regex and expansion logic in step4_citations.py.
+
+References
+1. Alpha A. First study on caffeine. 2020.
+2. Beta B. Second study on caffeine. 2021.
+3. Gamma G. Third study on caffeine. 2022.
+4. Delta D. Fourth study on caffeine. 2023.
+5. Epsilon E. Fifth study on caffeine. 2023.
+6. Zeta Z. Placebo effect in stimulants. 2019.
+7. Eta E. Longitudinal study on focus. 2018.

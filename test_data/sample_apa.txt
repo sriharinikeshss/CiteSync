@@ -1,0 +1,21 @@
+Deep Learning Applications in Quantum Chemistry
+Alice Johnson, Bob Smith
+
+Abstract
+This paper explores the intersection of quantum mechanics and neural networks. We examine how deep learning models can predict molecular properties with high accuracy, potentially bypassing expensive DFT calculations.
+
+Introduction
+Quantum chemistry has traditionally relied on density functional theory (DFT) for molecular modeling (Hohenberg & Kohn, 1964). However, the computational cost scales cubically with the number of electrons. Recently, graph neural networks have shown promise in learning these representations (Gilmer et al., 2017). Our work builds on the SchNet architecture (Schütt et al., 2018).
+
+Methods
+We used a dataset of 134,000 organic molecules to train our potential energy surface model. The architecture consists of continuous-filter convolutions as described by previous researchers (Schütt et al., 2017a).
+
+Results
+The model achieved an MAE of 0.01 eV on the QM9 test set. This performance is consistent with state-of-the-art results in the field (Smith et al., 2019).
+
+References
+Hohenberg, P., & Kohn, W. (1964). Inhomogeneous electron gas. Physical Review.
+Gilmer, J., Samuel, S. S., Resnick, C., Vinyals, O., & Bridgman, P. W. (2017). Neural message passing for quantum chemistry. ICML.
+Schütt, K. T., Arbabzadah, F., Chmiela, S., Müller, K. R., & Tkatchenko, A. (2017a). Quantum-chemical insights from deep tensor neural networks. Nature Communications.
+Schütt, K. T., Sauceda, H. E., Kindermans, P. J., Tkatchenko, A., & Müller, K. R. (2018). SchNet - A deep learning architecture for molecules and materials. J. Chem. Phys.
+Smith, J. S., Isayev, O., & Roitberg, A. E. (2019). ANI-1: an extensible neural network potential with DFT accuracy at force field computational cost. Chemical Science.

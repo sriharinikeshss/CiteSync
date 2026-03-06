@@ -1,0 +1,52 @@
+{
+    "style_name": "IEEE",
+    "version": "2024",
+    "font": "Times New Roman",
+    "font_size": 10,
+    "line_spacing": "single",
+    "citation_style": "ieee",
+    "reference_order": "citation_order",
+    "heading_levels": {
+        "1": {
+            "bold": false,
+            "centered": true,
+            "uppercase": true,
+            "numbering_style": "roman_upper"
+        },
+        "2": {
+            "bold": false,
+            "centered": false,
+            "italic": true,
+            "numbering_style": "alpha_upper"
+        },
+        "3": {
+            "bold": false,
+            "centered": false,
+            "italic": true,
+            "numbering_style": "arabic"
+        },
+        "4": {
+            "bold": false,
+            "centered": false,
+            "italic": true,
+            "numbering_style": "alpha_lower"
+        }
+    },
+    "margins": {
+        "top": 0.75,
+        "bottom": 1.0,
+        "left": 0.625,
+        "right": 0.625
+    },
+    "abstract": {
+        "max_words": 150,
+        "label": "Abstract—",
+        "indent": false,
+        "italic_label": true,
+        "inline_label": true
+    },
+    "figure_caption": "Fig. {n}.",
+    "table_caption": "TABLE {N}",
+    "doi_required": true,
+    "running_head": false
+}
