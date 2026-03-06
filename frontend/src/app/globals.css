@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* ── CiteSync Design System ─────────────────────────────────────────── */
+  --primary: #0F766E;
+  --accent: #14B8A6;
+  --accent-gradient: linear-gradient(135deg, #0f766e, #14b8a6);
+
+  --oxford-blue: #1A365D;
+  --oxford-blue-light: #2D4A7A;
+  --oxford-blue-dark: #0F2040;
+
+  --editorial-teal: #00897B;
+  --teal-light: #00BFA5;
+  --teal-dark: #00695C;
+
+  --paper-white: #F8FAFC;
+  --border-gray: #E2E8F0;
+  --surface: #FFFFFF;
+  --surface-hover: #F7FAFC;
+
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --warning-amber: #D97706;
+  --error-red: #DC2626;
+  --success-green: #059669;
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper-white);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ── Animations ─────────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease both;
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+/* ── Reusable UI Classes ────────────────────────────────────────────── */
+.issue-card {
+  transition: all 0.2s ease-out;
+}
+
+.issue-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* ── Manuscript Preview (Markdown rendered pane) ────────────────────── */
+.manuscript-preview {
+  color: var(--text-primary);
+  line-height: 1.85;
+}
+
+.manuscript-preview h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 1.5rem 0 1rem;
+  color: var(--oxford-blue);
+  letter-spacing: -0.02em;
+}
+
+.manuscript-preview h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.8rem;
+  color: var(--oxford-blue);
+  border-bottom: 2px solid var(--border-gray);
+  padding-bottom: 4px;
+}
+
+.manuscript-preview h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem;
+  color: var(--oxford-blue-light);
+}
+
+.manuscript-preview p {
+  margin-bottom: 1rem;
+}
+
+.manuscript-preview strong {
+  font-weight: 700;
+  color: var(--oxford-blue-dark);
+}
+
+.manuscript-preview ul,
+.manuscript-preview ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.manuscript-preview blockquote {
+  border-left: 4px solid var(--accent);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.manuscript-preview .diff-added {
+  background: rgba(20, 184, 166, 0.1);
+  color: #0d9488;
+  padding: 1px 3px;
+  border-radius: 3px;
+}
+
+.manuscript-preview .highlight-citation {
+  background: rgba(45, 74, 122, 0.07);
+  color: var(--oxford-blue);
+  font-weight: 500;
+  padding: 0 4px;
+  border-radius: 4px;
+  border: 1px dashed rgba(26, 54, 93, 0.18);
+}
