@@ -55,7 +55,17 @@ def _split_entries(text: str) -> list[RefEntry]:
                 entries.append(RefEntry(index=i + 1, raw_text=entry))
         return entries
 
-    # Strategy 2: Author-Year entries — split by lines where a new reference starts
+    # Strategy 2: Blank line separation
+    # If the text has clear paragraph breaks, treat each as a distinct reference.
+    paragraphs = [p.strip() for p in re.split(r'\n\s*\n', text) if p.strip()]
+    if len(paragraphs) > 1 and len(paragraphs) < 100:
+        for i, p in enumerate(paragraphs):
+            # Strip leading numbers just in case
+            p = re.sub(r'^(\[\d+\]|\d+\.)\s*', '', p)
+            entries.append(RefEntry(index=i + 1, raw_text=p))
+        return entries
+
+    # Strategy 3: Author-Year entries — split by lines where a new reference starts
     # (Capital letter after newline followed by author-like text)
     lines = text.split("\n")
     current = []
@@ -65,8 +75,8 @@ def _split_entries(text: str) -> list[RefEntry]:
         if not line:
             continue
         # New reference: starts with a capital letter and author-like pattern
-        # e.g. "Smith, J." or "Doe A."
-        if current and re.match(r'^[A-Z][a-zÀ-ÿ]+,?\s*[A-Z]\.', line) and len(current) > 0:
+        # e.g. "Smith, J." or "Doe A." or "Smith J 2020"
+        if current and re.match(r'^[A-Z][a-zÀ-ÿ]+,?\s*([A-Z]\.?|\d{4})', line) and len(current) > 0:
             combined = " ".join(current).strip()
             if combined:
                 entries.append(RefEntry(index=idx, raw_text=combined))

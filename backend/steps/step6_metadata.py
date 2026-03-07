@@ -127,10 +127,47 @@ def _query_crossref(ref: RefEntry) -> RefMetadata | None:
         if not items:
             return None
         item = items[0]
-        return _crossref_to_meta(ref, item)
+        meta = _crossref_to_meta(ref, item)
+        if _is_confident_match(ref, meta):
+            return meta
+        return None
     except Exception as e:
         print(f"[Step 6] CrossRef error: {e}")
         return None
+
+def _is_confident_match(ref: RefEntry, meta: RefMetadata) -> bool:
+    """Ensure the API result actually matches the original raw string."""
+    import re
+    if not meta.title:
+        return False
+        
+    raw = ref.raw_text.lower()
+    
+    # 1. Author match check
+    author_match = False
+    if meta.authors:
+        for author in meta.authors:
+            # Check the last name of each author
+            last_name = author.split()[-1].lower()
+            last_name_clean = re.sub(r'[^a-z]', '', last_name)
+            if len(last_name_clean) > 2 and last_name_clean in raw:
+                author_match = True
+                break
+                
+    # 2. Title token match check
+    title_tokens = [w.lower() for w in meta.title.split() if len(w) > 3]
+    token_matches = sum(1 for t in title_tokens if t in raw)
+    
+    # If the author matches, we accept a partial title match (at least 1 significant word)
+    if author_match and token_matches >= 1:
+        return True
+        
+    # If the author does NOT match (or API returned no authors), 
+    # we demand a 100% perfect match of all significant title tokens.
+    if title_tokens and token_matches == len(title_tokens):
+        return True
+            
+    return False
 
 
 def _crossref_to_meta(ref: RefEntry, item: dict) -> RefMetadata:
@@ -176,7 +213,10 @@ def _query_openalex(ref: RefEntry) -> RefMetadata | None:
         if not results:
             return None
         item = results[0]
-        return _openalex_to_meta(ref, item)
+        meta = _openalex_to_meta(ref, item)
+        if _is_confident_match(ref, meta):
+            return meta
+        return None
     except Exception as e:
         print(f"[Step 6] OpenAlex error: {e}")
         return None

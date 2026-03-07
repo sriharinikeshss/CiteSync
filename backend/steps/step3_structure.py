@@ -89,5 +89,12 @@ def _title_author_pass(blocks: list[dict]) -> list[dict]:
             # Author heuristic: commas + short words (names) + no sentence structure
             if len(text) < 150 and not text.endswith("."):
                 second["block_type"] = "authors"
+                
+        # Protect blocks 3-5 (affiliations, emails) from being caught as abstract
+        # We explicitly label them "other" so the heuristic/AI pass handles them safely,
+        # but the abstract labeling often happens via LLM anyway.
+        for i in range(2, len(top_blocks)):
+            if len(top_blocks[i]["text"]) < 100:
+                top_blocks[i]["block_type"] = "author_info"
 
     return blocks

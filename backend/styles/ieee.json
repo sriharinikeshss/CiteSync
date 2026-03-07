@@ -9,7 +9,7 @@
     "heading_levels": {
         "1": {
             "bold": false,
-            "centered": true,
+            "centered": false,
             "uppercase": true,
             "numbering_style": "roman_upper"
         },

@@ -54,12 +54,10 @@ def compile_docx(
         if btype == "title":
             p = doc.add_heading(text, level=0)
             _set_font(p, rules.font, rules.font_size + 4, bold=True)
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
         elif btype == "authors":
             p = doc.add_paragraph(text)
             _set_font(p, rules.font, rules.font_size, bold=False)
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
         elif btype == "abstract":
             is_inline = getattr(rules.abstract, "inline_label", False)

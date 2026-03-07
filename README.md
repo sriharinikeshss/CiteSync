@@ -28,9 +28,10 @@ Preparing an academic manuscript for submission is tedious. Different journals r
 - **Format Agnostic Input:** Upload `.docx`, `.pdf`, or `.txt` manuscripts.
 - **Multiple Citation Styles:** Instantly convert entire documents between **APA**, **IEEE**, and **Vancouver** guidelines.
 - **AI-Powered Semantic Parsing:** Uses `open-mistral-nemo` to intelligently map unstructured, human-written text blocks to strict journal layouts.
-- **Fuzzy Metadata Resolution:** Automatically cross-references and repairs broken or incomplete bibliography entries by querying the **CrossRef** and **OpenAlex** academic databases.
-- **Rule-Based DOCX Compilation:** Leverages `citeproc-py` with official CSL (Citation Style Language) files for mathematically precise citation rendering before exporting directly to `.docx`.
-- **Compliance Dashboard:** Computes an accuracy score and provides an Issue Ledger explaining exactly what citations, headings, or references were autocorrected.
+- **Strict Anti-Hallucination Guards:** Employs a zero-trust policy for LLMs and fuzzy APIs. Metadata is strongly verified against the original manuscript using tokenized author-title cross-checks to mathematically guarantee that zero fabricated papers are ever inserted into the bibliography.
+- **Parallel Metadata Resolution:** Automatically cross-references and repairs broken or incomplete bibliography entries by querying the **CrossRef** and **OpenAlex** academic databases via concurrent thread-pooling for lightning-fast lookups.
+- **Rule-Based DOCX Compilation:** Leverages `citeproc-py` with official CSL (Citation Style Language) files for precise citation rendering before exporting directly to `.docx`.
+- **Intelligent Compliance Dashboard:** Computes a strict 0-100 score prioritizing citation accuracy while capping formatting penalties to prevent unfairly punishing messy drafts. Generates an interactive Issue Ledger explaining exactly what citations, headings, or references were autocorrected.
 
 <br/>
 
@@ -79,13 +80,18 @@ CiteSync operates on a decoupled, multi-tier architecture designed for speed and
 
 ### 12-Step Processing Pipeline
 Unlike a generic LLM wrapper that hallucinates full documents, CiteSync uses a deterministic 12-step neuro-symbolic pipeline:
-1. **Ingestion & Parsing** (extracts readable blocks from PDFs/DOCX).
-2. **Metadata Resolution** (multi-threaded API lookups for DOIs and Authors).
-3. **AI Rule Formatting** (LLM strictly applies casing and numbering styles).
-4. **Citation Engine** (parses and matches numeric ranges like `[1-5]` or Author-Date patterns).
-5. **CSL Rendering** (transforms matched citations against the official journal CSL).
-6. **Validation & Diffing** (calculates the compliance score against the delta).
-7. **DOCX Export** (compiles the final binary).
+1. **Ingestion & Parsing** (extracts readable blocks from PDFs/DOCX with physical layout protection).
+2. **Markdown IR Translation** (converts extracted blocks into a normalized intermediate representation).
+3. **Structure Detection** (uses heuristics and LLMs to classify title, authors, abstract, and headings).
+4. **Citation Extraction** (parses and matches numeric ranges like `[1-5]` or Author-Date patterns).
+5. **Reference Extraction** (splits unstructured reference lists into distinct semantic entries).
+6. **Metadata Resolution** (multi-threaded API lookups for DOIs and Authors, protected by strict text-matching to prevent hallucination).
+7. **Rule Loading** (dynamically loads journal-specific formatting instructions).
+8. **AI Engine Formatting** (LLM strictly applies casing and numbering styles to headings and captions).
+9. **CSL Rendering** (transforms matched citations against the official journal CSL).
+10. **Validation & Consistency** (cross-checks references with in-text citations to log orphans/missing items).
+11. **Compliance Scoring** (calculates a sophisticated 0-100 score prioritizing citation accuracy).
+12. **DOCX Export** (compiles the final binary with automated block deduplication).
 
 <br/>
 

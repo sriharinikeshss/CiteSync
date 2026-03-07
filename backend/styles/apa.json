@@ -7,9 +7,21 @@
   "citation_style": "apa",
   "reference_order": "alphabetical",
   "heading_levels": {
-    "1": { "bold": true, "centered": true, "uppercase": false },
-    "2": { "bold": true, "centered": false, "uppercase": false },
-    "3": { "bold": true, "italic": true, "centered": false }
+    "1": {
+      "bold": true,
+      "centered": false,
+      "uppercase": false
+    },
+    "2": {
+      "bold": true,
+      "centered": false,
+      "uppercase": false
+    },
+    "3": {
+      "bold": true,
+      "italic": true,
+      "centered": false
+    }
   },
   "margins": {
     "top": 1.0,

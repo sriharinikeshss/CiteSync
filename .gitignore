@@ -38,6 +38,7 @@ desktop.ini
 # ── Test artifacts & Debug scripts ───────────────────────
 test_pipeline_freeze.py
 verify_download_integrity.py
+test_reference_split.py
 backend/test_out.txt
 backend/test_out_mistral.txt
 backend/test_ai.py
